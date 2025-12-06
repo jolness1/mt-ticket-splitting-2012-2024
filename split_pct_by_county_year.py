@@ -10,6 +10,15 @@ def read_csv_to_df(path: Path):
         return pd.DataFrame()
 
 
+def format_county_name(raw: str) -> str:
+    if raw is None:
+        return ''
+    name = str(raw).replace('_', ' ').strip().upper()
+    if name == 'LEWIS CLARK' or name == 'LEWIS_CLARK':
+        return 'LEWIS AND CLARK'
+    return name
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--splits-file', default='analysis/splits-by-county.csv')
@@ -31,7 +40,7 @@ def main():
         hdr = ['county'] + years
         f.write(','.join(hdr) + '\n')
         for county in counties:
-            parts = [county]
+            parts = [format_county_name(county)]
             for y in years:
                 s = 0.0
                 try:
